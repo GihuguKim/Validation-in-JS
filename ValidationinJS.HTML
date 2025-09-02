@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Validation Example</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    form { max-width: 400px; margin: auto; }
+    input { display: block; margin-bottom: 10px; padding: 8px; width: 100%; }
+    .error { color: red; font-size: 14px; margin-bottom: 10px; }
+    button { padding: 10px; background: #007BFF; color: white; border: none; cursor: pointer; }
+    button:hover { background: #0056b3; }
+  </style>
+</head>
+<body>
+
+  <h2>Registration Form</h2>
+  <form id="myForm">
+    <input type="text" id="username" placeholder="Username">
+    <div id="userError" class="error"></div>
+
+    <input type="email" id="email" placeholder="Email">
+    <div id="emailError" class="error"></div>
+
+    <input type="password" id="password" placeholder="Password">
+    <div id="passError" class="error"></div>
+
+    <input type="password" id="confirmPassword" placeholder="Confirm Password">
+    <div id="confirmError" class="error"></div>
+
+    <button type="submit">Register</button>
+  </form>
+
+  <script>
+    document.getElementById("myForm").addEventListener("submit", function(e) {
+      e.preventDefault(); // stop form submission
+      let isValid = true;
+
+      // Get values
+      let username = document.getElementById("username").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let password = document.getElementById("password").value.trim();
+      let confirmPassword = document.getElementById("confirmPassword").value.trim();
+
+      // Clear previous errors
+      document.querySelectorAll(".error").forEach(el => el.textContent = "");
+
+      // Username validation
+      if (username === "") {
+        document.getElementById("userError").textContent = "Username is required.";
+        isValid = false;
+      }
+
+      // Email validation
+      let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!email.match(emailPattern)) {
+        document.getElementById("emailError").textContent = "Enter a valid email.";
+        isValid = false;
+      }
+
+      // Password validation
+      if (password.length < 6) {
+        document.getElementById("passError").textContent = "Password must be at least 6 characters.";
+        isValid = false;
+      }
+
+      // Confirm password
+      if (password !== confirmPassword) {
+        document.getElementById("confirmError").textContent = "Passwords do not match.";
+        isValid = false;
+      }
+
+      // If everything is valid
+      if (isValid) {
+        alert("Form submitted successfully 🎉");
+        // Here you can send data to backend
+      }
+    });
+  </script>
+</body>
+</html>
